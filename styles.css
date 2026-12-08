@@ -142,3 +142,12 @@
 #formNote.success{display:block;color:#16834a;font-weight:600;margin-top:12px}
 #formNote.error{display:block;color:#b42318;font-weight:600;margin-top:12px}
 #contactForm button:disabled{opacity:.65;cursor:wait}
+
+
+/* Direct contact details */
+.contact-details{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.contact-details a{display:grid;gap:5px;padding:14px 16px;border:1px solid #ffffff30;border-radius:8px;background:#ffffff0a;min-width:210px}
+.contact-details a span{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#9db8da;font-weight:700}
+.contact-details a strong{font-size:14px;color:#fff;font-weight:700}
+.contact-details a:hover{border-color:#67adff;background:#ffffff12}
+@media(max-width:680px){.contact-details{display:grid;grid-template-columns:1fr}.contact-details a{min-width:0}}
