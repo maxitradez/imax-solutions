@@ -4,8 +4,8 @@ menu?.addEventListener('click',()=>{const open=links.classList.toggle('open');me
 links?.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{links.classList.remove('open');menu?.setAttribute('aria-expanded','false');if(menu)menu.textContent='☰'}));
 document.getElementById('year').textContent=new Date().getFullYear();
 
-// Add the deployed Google Apps Script Web App URL here after setup.
-const ENQUIRY_ENDPOINT = 'PASTE_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE';
+// Deployed Google Apps Script Web App endpoint.
+const ENQUIRY_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwz-Xdn3UGP14VNjFiptzo3wgENyRzjigRQ6GZyHK8XTZXkzGC7fbqUYAEs4GJFatZQ/exec';
 
 const form=document.getElementById('contactForm');
 const formNote=document.getElementById('formNote');
@@ -22,7 +22,7 @@ window.addEventListener('message',event=>{
   if(!frame || event.source!==frame.contentWindow || event.data?.type!=='imax-enquiry-result') return;
   enquiryPending=false;
   const submitButton=form?.querySelector('button[type="submit"]');
-  if(submitButton){submitButton.disabled=false;submitButton.textContent='Send enquiry ↗'}
+  if(submitButton){submitButton.disabled=false;submitButton.textContent='Submit enquiry ↗'}
   if(event.data.status==='success'){
     form.reset();
     showFormMessage("Thank you! Your enquiry has been received. We'll get back to you as soon as possible.",true);
@@ -34,10 +34,6 @@ window.addEventListener('message',event=>{
 form?.addEventListener('submit',event=>{
   event.preventDefault();
   if(enquiryPending) return;
-  if(!ENQUIRY_ENDPOINT.startsWith('https://script.google.com/macros/s/')){
-    showFormMessage('The enquiry form is being set up. Please contact us on WhatsApp for now.',false);
-    return;
-  }
   enquiryPending=true;
   const submitButton=form.querySelector('button[type="submit"]');
   submitButton.disabled=true;
@@ -71,7 +67,7 @@ form?.addEventListener('submit',event=>{
     if(enquiryPending){
       enquiryPending=false;
       submitButton.disabled=false;
-      submitButton.textContent='Send enquiry ↗';
+      submitButton.textContent='Submit enquiry ↗';
       showFormMessage("We couldn't confirm delivery. Please try again or contact us directly on WhatsApp.",false);
     }
   },20000);
