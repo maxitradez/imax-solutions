@@ -19,7 +19,7 @@ function showFormMessage(message, success=false){
 
 window.addEventListener('message',event=>{
   const frame=document.getElementById('imaxEnquiryFrame');
-  if(!frame || event.source!==frame.contentWindow || event.data?.type!=='imax-enquiry-result') return;
+  if(!frame || event.data?.type!=='imax-enquiry-result' || !['success','error'].includes(event.data.status)) return;
   enquiryPending=false;
   const submitButton=form?.querySelector('button[type="submit"]');
   if(submitButton){submitButton.disabled=false;submitButton.textContent='Submit enquiry ↗'}
